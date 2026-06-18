@@ -1,0 +1,521 @@
+// Recipe Database (10 items)
+const recipes = [
+    {
+        name: "김치찌개 🥘",
+        ingredients: ["김치", "돼지고기", "두부", "대파", "마늘"],
+        steps: [
+            "냄비에 식용유를 약간 두르고 돼지고기를 넣어 겉면이 익을 때까지 볶습니다.",
+            "한입 크기로 썬 김치를 넣고 고기와 함께 3분간 충분히 볶아줍니다.",
+            "물(또는 육수)을 붓고 센 불에서 끓이다가 끓어오르면 중약 불로 줄여 10분간 푹 끓입니다.",
+            "국간장이나 소금으로 간을 맞춘 뒤, 큼직하게 썬 두부와 다진 마늘을 넣습니다.",
+            "마지막으로 송송 썬 대파를 넣고 1-2분 더 끓여 완성합니다."
+        ]
+    },
+    {
+        name: "계란말이 🍳",
+        ingredients: ["계란", "대파", "당근", "소금"],
+        steps: [
+            "볼에 계란 4알을 깨뜨려 넣고 알끈을 제거한 뒤 잘 풀어줍니다.",
+            "대파와 당근을 아주 잘게 다져 계란물에 넣고, 소금 한 꼬집을 더해 골고루 섞습니다.",
+            "달궈진 팬에 식용유를 얇게 두르고 약한 불에서 계란물의 3분의 1을 부어 넓게 폅니다.",
+            "가장자리가 익기 시작하면 끝에서부터 돌돌 말아 한쪽으로 밀어둡니다.",
+            "남은 계란물을 이어 부어가며 두툼하게 말고, 속까지 익도록 약불에서 앞뒤로 구워 썰어줍니다."
+        ]
+    },
+    {
+        name: "국물 떡볶이 🍢",
+        ingredients: ["떡", "어묵", "고추장", "설탕", "대파", "고춧가루"],
+        steps: [
+            "떡볶이 떡은 물에 10분 정도 담가 불려두고, 어묵และ 대파는 먹기 좋은 크기로 썹니다.",
+            "냄비에 물 2컵 반을 붓고 고추장 2큰술, 고춧가루 1큰술, 설탕 2큰술을 넣어 잘 풀어줍니다.",
+            "양념물이 끓기 시작하면 불려둔 떡을 넣고 중불에서 끓입니다.",
+            "떡이 말랑해지고 떠오르면 어묵과 대파를 넣어 졸이듯 끓여줍니다.",
+            "국물이 걸쭉해지고 떡에 양념이 잘 베어들면 그릇에 담아냅니다."
+        ]
+    },
+    {
+        name: "구수하고 깊은 된장찌개 🍲",
+        ingredients: ["된장", "두부", "감자", "애호박", "버섯", "대파"],
+        steps: [
+            "감자, 애호박, 버섯, 두부는 숟가락으로 떠먹기 좋은 크기로 깍둑썰기 해둡니다.",
+            "냄비에 물(또는 멸치 육수)을 붓고 감자를 먼저 넣어 끓이기 시작합니다.",
+            "물이 끓어오르면 된장 2큰술을 체에 걸러 곱게 풀어줍니다.",
+            "감자가 절반쯤 익었을 때 애호박, 버섯을 넣고 5분간 더 끓입니다.",
+            "마지막으로 두부와 송송 썬 대파를 넣고 한소끔 끓여 마무리합니다."
+        ]
+    },
+    {
+        name: "고소한 김치볶음밥 🍚",
+        ingredients: ["김치", "밥", "계란", "참기름", "김가루", "식용유"],
+        steps: [
+            "신김치를 잘게 가위로 썰어 준비하고 대파도 잘게 썰어둡니다.",
+            "팬에 식용유 2큰술을 두르고 다진 대파를 볶아 파기름을 냅니다.",
+            "파 향이 올라오면 김치를 넣고 신맛을 잡기 위해 설탕 반 스푼을 넣어 함께 볶습니다.",
+            "김치가 투명해지면 불을 아주 약하게 줄이거나 끈 후, 밥을 넣어 골고루 섞어줍니다.",
+            "다시 센 불에서 1분간 빠르게 볶은 후, 불을 끄고 참기름을 두릅니다. 계란프라이와 김가루를 얹어 완성합니다."
+        ]
+    },
+    {
+        name: "얼큰 꼬들 라면 🍜",
+        ingredients: ["라면", "계란", "대파", "물"],
+        steps: [
+            "냄비에 정량의 물(약 550ml)을 붓고 강한 불에서 끓입니다.",
+            "물이 팔팔 끓어오르면 건더기 스프와 분말 스프를 먼저 넣어 끓는점을 높입니다.",
+            "면을 넣고 젓가락으로 면을 들었다 놓았다 하며 공기와 접촉시켜 꼬들하게 익힙니다.",
+            "면이 거의 익어가면 계란을 풀지 않고 그대로 냄비 한쪽에 깨뜨려 넣습니다.",
+            "송송 썬 대파를 얹고 30초간 더 끓인 후 그릇에 옮겨 담습니다."
+        ]
+    },
+    {
+        name: "바삭 촉촉 감자전 🥔",
+        ingredients: ["감자", "소금", "전분"],
+        steps: [
+            "감자의 껍질을 벗긴 후 강판에 갈거나 믹서기에 물을 조금 넣고 곱게 갑니다.",
+            "간 감자를 고운 체에 걸러 물기를 꽉 짜주고, 걸러낸 물은 10분간 그대로 둡니다.",
+            "물 윗부분은 버리고 바닥에 가라앉은 하얀 감자 전분만 남깁니다.",
+            "짜놓은 감자 건더기, 전분, 소금 한 꼬집을 골고루 섞어 반죽을 만듭니다.",
+            "팬에 기름을 넉넉히 두르고 반죽을 얇게 펴 앞뒤로 노릇하게 구워냅니다."
+        ]
+    },
+    {
+        name: "맑고 개운한 계란국 🥣",
+        ingredients: ["계란", "대파", "마늘", "국간장", "물"],
+        steps: [
+            "냄비에 물 4컵을 붓고 멸치 다시마 팩을 넣어 육수를 내거나 맹물을 끓입니다.",
+            "물이 끓는 동안 계란 2개를 가볍게 풀고 대파는 송송 썰어둡니다.",
+            "끓는 육수에 다진 마늘 반 작은술, 국간장 1큰술을 넣어 기본 간을 합니다.",
+            "불을 약간 줄인 뒤 풀어둔 계란물을 원을 그리며 천천히 붓습니다. (이때 바로 젓지 않아야 국물이 맑습니다.)",
+            "계란이 몽글몽글 끓어오르면 대파를 넣고 불을 끈 뒤, 기호에 따라 소금과 후추로 마무리 간을 합니다."
+        ]
+    },
+    {
+        name: "푸짐한 부대찌개 🥘",
+        ingredients: ["햄", "소시지", "김치", "라면", "두부", "고추장", "대파"],
+        steps: [
+            "스팸, 소시지는 얇게 편 썰고, 두부와 대파, 김치는 먹기 좋게 썹니다.",
+            "양념장(고추장 1큰술, 고춧가루 2큰술, 간장 2큰술, 다진 마늘 1큰술, 설탕 조금)을 만듭니다.",
+            "넓고 얕은 전골 냄비에 준비한 햄, 소시지, 김치, 두부, 대파를 둘러 담고 중앙에 양념장을 얹습니다.",
+            "사골 육수 또는 물을 재료가 잠길 정도로 자작하게 붓고 끓입니다.",
+            "찌개가 끓어오르면 라면 사리를 중앙에 넣어 익혀 가며 먹습니다."
+        ]
+    },
+    {
+        name: "해물 부추/파전 🥞",
+        ingredients: ["쪽파", "부침가루", "오징어"],
+        steps: [
+            "쪽파는 팬 길이에 맞게 손질하고, 오징어는 먹기 좋게 채 썰어 둡니다.",
+            "부침가루와 찬물(또는 얼음물)을 1:1 비율로 가볍게 섞어 살짝 묽은 반죽을 만듭니다.",
+            "팬에 식용유를 넉넉하게 두르고 뜨겁게 달군 후 쪽파를 나란히 펼쳐 올립니다.",
+            "쪽파 위에 반죽물을 골고루 끼얹어 쪽파들이 서로 엉겨 붙게 만듭니다.",
+            "오징어를 그 위에 아낌없이 올리고 아랫면이 바삭해지면 뒤집어 반대편도 바삭하게 지져 냅니다."
+        ]
+    }
+];
+
+// Commonly selected ingredients for quick-tags
+const popularIngredients = [
+    { name: "김치", emoji: "🥬" },
+    { name: "계란", emoji: "🥚" },
+    { name: "두부", emoji: "⬜" },
+    { name: "대파", emoji: "🌱" },
+    { name: "햄", emoji: "🍖" },
+    { name: "라면", emoji: "🍜" },
+    { name: "감자", emoji: "🥔" },
+    { name: "오징어", emoji: "🦑" }
+];
+
+// Synonyms mapping for smarter searches
+const synonyms = {
+    '달걀': '계란',
+    '파': '대파',
+    '쪽파': '쪽파', 
+    '돈육': '돼지고기',
+    '삼겹살': '돼지고기',
+    '목살': '돼지고기',
+    '오뎅': '어묵',
+    '라면사리': '라면',
+    '사리': '라면',
+    '부침가루': '부침가루',
+    '스팸': '햄'
+};
+
+// DOM Elements
+const ingredientInput = document.getElementById("ingredient-input");
+const clearInputBtn = document.getElementById("clear-input-btn");
+const quickTagsContainer = document.getElementById("quick-tags-container");
+const searchBtn = document.getElementById("search-btn");
+const recipesList = document.getElementById("recipes-list");
+const resultsTitle = document.getElementById("results-title");
+const resultsCount = document.getElementById("results-count");
+const toast = document.getElementById("toast");
+const toastIcon = document.getElementById("toast-icon");
+const toastMessage = document.getElementById("toast-message");
+const shareBtn = document.getElementById("share-btn");
+
+// App State
+let currentIngredients = [];
+
+// 1. Initialize Quick Tags
+function initQuickTags() {
+    quickTagsContainer.innerHTML = "";
+    popularIngredients.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-tag-btn px-3 py-1.5 bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 rounded-full text-xs text-slate-600 transition-all duration-200 flex items-center gap-1 active:scale-95";
+        btn.dataset.name = item.name;
+        btn.innerHTML = `<span>${item.emoji}</span> <span>${item.name}</span>`;
+        
+        btn.addEventListener("click", () => toggleIngredient(item.name));
+        quickTagsContainer.appendChild(btn);
+    });
+}
+
+// 2. Add or Remove Ingredient from Input
+function toggleIngredient(name) {
+    let val = ingredientInput.value.trim();
+    // Parse existing inputs
+    let inputs = val ? val.split(",").map(i => i.trim()).filter(i => i !== "") : [];
+    
+    const index = inputs.findIndex(i => i === name || synonyms[i] === name);
+    if (index > -1) {
+        // If exists, remove it
+        inputs.splice(index, 1);
+    } else {
+        // If doesn't exist, add it
+        inputs.push(name);
+    }
+    
+    // Re-build input value
+    ingredientInput.value = inputs.join(", ");
+    updateInputUIState();
+    syncQuickTagsActiveState();
+}
+
+// Update close button visibility depending on input value
+function updateInputUIState() {
+    if (ingredientInput.value.trim().length > 0) {
+        clearInputBtn.classList.remove("hidden");
+    } else {
+        clearInputBtn.classList.add("hidden");
+    }
+}
+
+// Sync quick tag button styling based on whether it exists in input text
+function syncQuickTagsActiveState() {
+    const val = ingredientInput.value.trim();
+    const inputs = val ? val.split(",").map(i => normalizeString(i)).filter(i => i !== "") : [];
+    
+    const buttons = document.querySelectorAll(".quick-tag-btn");
+    buttons.forEach(btn => {
+        const tagNormalizedName = normalizeString(btn.dataset.name);
+        const isActive = inputs.some(input => input === tagNormalizedName || synonyms[input] === tagNormalizedName);
+        
+        if (isActive) {
+            btn.classList.remove("bg-slate-100", "text-slate-600", "border-slate-200");
+            btn.classList.add("bg-gradient-to-r", "from-orange-500", "to-amber-500", "text-white", "border-transparent", "shadow-sm");
+        } else {
+            btn.classList.remove("bg-gradient-to-r", "from-orange-500", "to-amber-500", "text-white", "border-transparent", "shadow-sm");
+            btn.classList.add("bg-slate-100", "text-slate-600", "border-slate-200");
+        }
+    });
+}
+
+// Clean & normalize ingredients for robust match
+function normalizeString(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, '');
+}
+
+// Fuzzy matches ingredient names
+function ingredientsMatch(userIng, recipeIng) {
+    const u = normalizeString(userIng);
+    const r = normalizeString(recipeIng);
+    
+    if (!u || !r) return false;
+    
+    // Resolve synonyms
+    const normU = synonyms[u] || u;
+    const normR = synonyms[r] || r;
+    
+    // Check direct match, substring match, or cross-match
+    return normR.includes(normU) || normU.includes(normR) || 
+           (normU === '파' && (normR === '대파' || normR === '쪽파')) ||
+           (normR === '파' && (normU === '대파' || normU === '쪽파'));
+}
+
+// 3. Custom Toast Alert
+let toastTimeout;
+function showToast(message, isSuccess = false) {
+    toastMessage.textContent = message;
+    
+    // Toggle icon styles
+    if (isSuccess) {
+        toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-sm flex-shrink-0";
+    } else {
+        toastIcon.className = "fa-solid fa-circle-exclamation text-amber-400 text-sm flex-shrink-0";
+    }
+
+    toast.classList.remove("translate-y-20", "opacity-0");
+    toast.classList.add("translate-y-0", "opacity-100");
+    
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+    }, 3000);
+}
+
+// 4. Recipe Recommendation Engine
+function renderRecipes(searchedIngredients = []) {
+    const hasSearch = searchedIngredients.length > 0;
+    
+    // Compute matches and scores
+    let scoredRecipes = recipes.map(recipe => {
+        let matchCount = 0;
+        let matchedInRecipe = [];
+        let missingInRecipe = [];
+
+        recipe.ingredients.forEach(recipeIng => {
+            // Check if any of user's inputs matches this recipe ingredient
+            const isMatched = searchedIngredients.some(userIng => ingredientsMatch(userIng, recipeIng));
+            if (isMatched) {
+                matchCount++;
+                matchedInRecipe.push(recipeIng);
+            } else {
+                missingInRecipe.push(recipeIng);
+            }
+        });
+
+        const matchRate = recipe.ingredients.length > 0 
+            ? Math.round((matchCount / recipe.ingredients.length) * 100) 
+            : 0;
+
+        return {
+            ...recipe,
+            matchRate,
+            matchedInRecipe,
+            missingInRecipe
+        };
+    });
+
+    // Sort logic
+    if (hasSearch) {
+        // Filter out recipes with 0% match if they explicitly searched
+        scoredRecipes = scoredRecipes.filter(r => r.matchRate > 0);
+        scoredRecipes.sort((a, b) => b.matchRate - a.matchRate || a.name.localeCompare(b.name));
+    } else {
+        // Default: list all recipes with 0% matching status
+        scoredRecipes.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    // Render list
+    recipesList.innerHTML = "";
+    resultsCount.textContent = scoredRecipes.length;
+
+    if (hasSearch) {
+        resultsTitle.textContent = "추천 검색 결과";
+        resultsCount.className = "bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full font-bold";
+    } else {
+        resultsTitle.textContent = "전체 레시피 목록";
+        resultsCount.className = "bg-orange-100 text-orange-600 text-xs px-2 py-0.5 rounded-full font-bold";
+    }
+
+    if (scoredRecipes.length === 0) {
+        // Empty state UI
+        recipesList.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-10 px-4 text-center space-y-3">
+                <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center text-3xl">
+                    🔍
+                </div>
+                <h3 class="text-sm font-bold text-slate-700">앗, 가진 재료로 만들 수 있는 레시피가 없어요!</h3>
+                <p class="text-xs text-slate-400 max-w-[240px] leading-relaxed">
+                    다른 재료를 입력하거나 주요 재료 빠른 선택 버튼을 사용해 보세요.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    scoredRecipes.forEach((recipe, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-100 hover:border-orange-100 hover:shadow-md transition-all duration-300 overflow-hidden";
+        
+        // Color configuration depending on matchRate
+        let progressColor = "bg-slate-200";
+        let badgeColor = "bg-slate-100 text-slate-600";
+        if (recipe.matchRate === 100) {
+            progressColor = "bg-emerald-500";
+            badgeColor = "bg-emerald-100 text-emerald-700 font-bold border border-emerald-200";
+        } else if (recipe.matchRate >= 50) {
+            progressColor = "bg-orange-500";
+            badgeColor = "bg-orange-100 text-orange-700 font-semibold border border-orange-200";
+        } else if (recipe.matchRate > 0) {
+            progressColor = "bg-amber-400";
+            badgeColor = "bg-amber-50 text-amber-700 border border-amber-200/50";
+        }
+
+        // Build ingredients HTML badges
+        const matchedBadges = recipe.matchedInRecipe.map(ing => 
+            `<span class="inline-flex items-center gap-0.5 text-[11px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-lg font-medium"><i class="fa-solid fa-circle-check text-[9px]"></i>${ing}</span>`
+        ).join("");
+
+        const missingBadges = recipe.missingInRecipe.map(ing => 
+            `<span class="inline-flex items-center gap-0.5 text-[11px] bg-slate-100 text-slate-400 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-circle-minus text-[9px] text-slate-300"></i>${ing}</span>`
+        ).join("");
+
+        // Build Cooking steps HTML list
+        const stepsList = recipe.steps.map((step, sIdx) => `
+            <div class="flex gap-2.5 items-start text-xs text-slate-600 leading-relaxed">
+                <span class="flex-shrink-0 w-4 h-4 bg-orange-100 text-orange-600 font-bold text-[9px] rounded-full flex items-center justify-center mt-0.5">${sIdx + 1}</span>
+                <span>${step}</span>
+            </div>
+        `).join("");
+
+        card.innerHTML = `
+            <!-- Card Top Header -->
+            <div class="p-4 flex items-start justify-between gap-2 cursor-pointer select-none" onclick="toggleAccordion(this, ${idx})">
+                <div class="space-y-1.5 flex-1">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                        ${recipe.name}
+                    </h3>
+                    <!-- Ingredients Status -->
+                    <div class="flex flex-wrap gap-1">
+                        ${hasSearch ? matchedBadges + missingBadges : recipe.ingredients.map(ing => `<span class="inline-block text-[11px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-lg">${ing}</span>`).join("")}
+                    </div>
+                </div>
+                
+                <!-- Match rate badge -->
+                <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
+                    ${hasSearch ? `<span class="text-[10px] ${badgeColor} px-2 py-0.5 rounded-full">${recipe.matchRate}% 매칭</span>` : `<span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">총 ${recipe.ingredients.length}개 재료</span>`}
+                    <button class="accordion-toggle-btn text-slate-400 hover:text-slate-600 w-6 h-6 flex items-center justify-center rounded-full hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Progress Bar for match rate (only when search is active) -->
+            ${hasSearch ? `
+            <div class="w-full bg-slate-100 h-1">
+                <div class="${progressColor} h-1 transition-all duration-500" style="width: ${recipe.matchRate}%"></div>
+            </div>` : ''}
+
+            <!-- Collapsible Cooking Steps -->
+            <div id="accordion-${idx}" class="accordion-content bg-slate-50/50 border-t border-slate-50">
+                <div class="p-4 space-y-3.5 border-t border-dashed border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <i class="fa-solid fa-clipboard-list text-orange-400"></i>
+                        <span>상세 조리 방법</span>
+                    </h4>
+                    <div class="space-y-2.5">
+                        ${stepsList}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        recipesList.appendChild(card);
+    });
+}
+
+// Accordion Expand/Collapse utility
+window.toggleAccordion = function(headerElement, idx) {
+    const accordion = document.getElementById(`accordion-${idx}`);
+    const chevron = headerElement.querySelector(".accordion-toggle-btn i");
+    
+    if (accordion.style.maxHeight && accordion.style.maxHeight !== "0px") {
+        accordion.style.maxHeight = "0px";
+        chevron.classList.remove("rotate-180");
+    } else {
+        // First close all other accordions to keep it clean
+        const allAccordions = document.querySelectorAll(".accordion-content");
+        const allChevrons = document.querySelectorAll(".accordion-toggle-btn i");
+        allAccordions.forEach(acc => acc.style.maxHeight = "0px");
+        allChevrons.forEach(chev => chev.classList.remove("rotate-180"));
+
+        // Expand current one
+        accordion.style.maxHeight = accordion.scrollHeight + "px";
+        chevron.classList.add("rotate-180");
+    }
+};
+
+// 5. Search trigger handler
+function handleSearch() {
+    const query = ingredientInput.value.trim();
+    if (!query) {
+        showToast("재료를 입력해 주세요!");
+        return;
+    }
+
+    // Parse query
+    const items = query.split(",")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+
+    renderRecipes(items);
+}
+
+// Share Feature (Web Share API or Clipboard Fallback)
+function sharePage() {
+    const shareData = {
+        title: "냉장고 파먹기 🍳",
+        text: "내 냉장고의 재료로 즉석에서 요리 레시피를 매칭해보세요!",
+        url: window.location.href
+    };
+
+    if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        navigator.share(shareData)
+            .then(() => showToast("공유 성공! ✨", true))
+            .catch((err) => {
+                if (err.name !== "AbortError") {
+                    copyToClipboard();
+                }
+            });
+    } else {
+        copyToClipboard();
+    }
+}
+
+function copyToClipboard() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url)
+        .then(() => {
+            showToast("레시피 앱 주소가 복사되었습니다! 🔗", true);
+        })
+        .catch(() => {
+            // Fallback
+            const textarea = document.createElement("textarea");
+            textarea.value = url;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast("레시피 앱 주소가 복사되었습니다! 🔗", true);
+        });
+}
+
+// Event Listeners
+searchBtn.addEventListener("click", handleSearch);
+
+ingredientInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        handleSearch();
+    }
+});
+
+ingredientInput.addEventListener("input", () => {
+    updateInputUIState();
+    syncQuickTagsActiveState();
+});
+
+clearInputBtn.addEventListener("click", () => {
+    ingredientInput.value = "";
+    updateInputUIState();
+    syncQuickTagsActiveState();
+    renderRecipes([]); // Reset to show all recipes
+    ingredientInput.focus();
+});
+
+shareBtn.addEventListener("click", sharePage);
+
+// Initialize App
+initQuickTags();
+renderRecipes([]); // Initial load with all recipes
